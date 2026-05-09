@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRC Placement Portal — 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* ─── CSS Variables ─────────────────────────────────────────────────── */
+:root {
+  --blue-900: #0a1628;
+  --blue-800: #0f2044;
+  --blue-700: #163060;
+  --blue-600: #1d4080;
+  --blue-500: #2563eb;
+  --blue-400: #3b82f6;
+  --blue-300: #93c5fd;
+  --blue-100: #dbeafe;
+  --blue-50:  #eff6ff;
+  --accent:   #06b6d4;
+  --accent2:  #f59e0b;
+  --white:    #ffffff;
+  --gray-50:  #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --green:    #10b981;
+  --red:      #ef4444;
+  --orange:   #f97316;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow:    0 4px 16px rgba(0,0,0,.1);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.15);
+  --radius:    14px;
+  --radius-sm: 8px;
+  --font-body: 'DM Sans', sans-serif;
+  --font-head: 'Syne', sans-serif;
+  --transition: all .22s cubic-bezier(.4,0,.2,1);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--gray-50);
+  color: var(--gray-800);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); border: none; outline: none; }
+input, select, textarea { font-family: var(--font-body); outline: none; }
+img { display: block; max-width: 100%; }
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 99px; }
+
+/* ─── Page Wrapper ───────────────────────────────────────────────────── */
+#app { min-height: 100vh; }
+
+/* ─── Navbar ─────────────────────────────────────────────────────────── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,22,40,.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  padding: 0 24px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.navbar-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.navbar-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--blue-500), var(--accent));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-weight: 800; font-size: 14px; color: white;
+  letter-spacing: -.5px;
+}
+.navbar-title {
+  font-family: var(--font-head); font-weight: 700; font-size: 17px;
+  color: white; letter-spacing: -.3px;
+}
+.navbar-title span { color: var(--blue-300); }
+.navbar-right { display: flex; align-items: center; gap: 10px; }
+.nav-btn {
+  padding: 7px 16px; border-radius: 8px;
+  font-size: 13.5px; font-weight: 500; letter-spacing: .2px;
+  transition: var(--transition);
+  color: var(--gray-300); background: transparent;
+}
+.nav-btn:hover { color: white; background: rgba(255,255,255,.08); }
+.nav-btn.active { color: white; background: rgba(59,130,246,.25); }
+.nav-btn-logout {
+  padding: 7px 16px; border-radius: 8px;
+  font-size: 13.5px; font-weight: 500;
+  background: rgba(239,68,68,.15); color: #fca5a5;
+  transition: var(--transition);
+}
+.nav-btn-logout:hover { background: rgba(239,68,68,.28); color: #f87171; }
+.navbar-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: transparent; padding: 4px;
+}
+.navbar-hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--gray-300); border-radius: 99px;
+  transition: var(--transition);
+}
+.nav-mobile-menu {
+  display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+  background: var(--blue-900); border-bottom: 1px solid rgba(255,255,255,.06);
+  padding: 12px 16px 16px; flex-direction: column; gap: 4px;
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-btn {
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; color: var(--gray-300);
+  background: transparent; text-align: left; width: 100%;
+  transition: var(--transition);
+}
+.nav-mobile-btn:hover, .nav-mobile-btn.active { color: white; background: rgba(255,255,255,.07); }
+
+/* ─── Page Sections ─────────────────────────────────────────────────── */
+.section {
+  display: none; min-height: 100vh;
+  padding-top: 64px; /* navbar height */
+}
+.section.active { display: block; }
+
+/* ─── Hero / Auth Layout ─────────────────────────────────────────────── */
+.auth-hero {
+  min-height: calc(100vh - 64px);
+  background: linear-gradient(135deg, var(--blue-900) 0%, #0d1f42 50%, #111827 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 16px; position: relative; overflow: hidden;
+}
+.auth-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 30% 60%, rgba(37,99,235,.18) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 50% at 75% 25%, rgba(6,182,212,.12) 0%, transparent 70%);
+}
+.auth-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.auth-container {
+  width: 100%; max-width: 480px; position: relative; z-index: 1;
+}
+.auth-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+  backdrop-filter: blur(24px);
+  padding: 40px 36px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.4);
+}
+.auth-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(37,99,235,.2); border: 1px solid rgba(59,130,246,.3);
+  color: var(--blue-300); border-radius: 99px;
+  padding: 4px 12px; font-size: 12px; font-weight: 600; letter-spacing: .5px;
+  text-transform: uppercase; margin-bottom: 18px;
+}
+.auth-card h2 {
+  font-family: var(--font-head); font-size: 26px; font-weight: 700;
+  color: white; letter-spacing: -.5px; margin-bottom: 6px;
+}
+.auth-card p.subtitle {
+  font-size: 14px; color: var(--gray-400); margin-bottom: 28px;
+}
+
+/* ─── Form Elements ─────────────────────────────────────────────────── */
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--gray-300); margin-bottom: 7px; letter-spacing: .2px;
+}
+.form-input {
+  width: 100%; padding: 11px 14px;
+  background: rgba(255,255,255,.06);
+  border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 10px; color: white; font-size: 14.5px;
+  transition: var(--transition);
+}
+.form-input::placeholder { color: var(--gray-600); }
+.form-input:focus { border-color: var(--blue-400); background: rgba(59,130,246,.08); }
+.form-input:read-only {
+  background: rgba(6,182,212,.08); border-color: rgba(6,182,212,.25);
+  color: var(--accent); cursor: default;
+}
+.form-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-hint { font-size: 12px; color: var(--gray-500); margin-top: 5px; }
+.form-error { font-size: 12.5px; color: #fca5a5; margin-top: 5px; }
+
+/* ─── Buttons ────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; padding: 11px 22px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; letter-spacing: .2px;
+  transition: var(--transition); cursor: pointer; border: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-400));
+  color: white; box-shadow: 0 4px 20px rgba(37,99,235,.35);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(37,99,235,.5); }
+.btn-primary:active { transform: translateY(0); }
+.btn-secondary {
+  background: rgba(255,255,255,.07); color: var(--gray-200);
+  border: 1.5px solid rgba(255,255,255,.1);
+}
+.btn-secondary:hover { background: rgba(255,255,255,.12); color: white; }
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), #0891b2);
+  color: white; box-shadow: 0 4px 16px rgba(6,182,212,.3);
+}
+.btn-accent:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(6,182,212,.45); }
+.btn-green {
+  background: rgba(16,185,129,.15); color: #6ee7b7;
+  border: 1.5px solid rgba(16,185,129,.2);
+}
+.btn-green:hover { background: rgba(16,185,129,.25); }
+.btn-red {
+  background: rgba(239,68,68,.12); color: #fca5a5;
+  border: 1.5px solid rgba(239,68,68,.2);
+}
+.btn-red:hover { background: rgba(239,68,68,.22); }
+.btn-sm { padding: 7px 14px; font-size: 12.5px; border-radius: 8px; }
+.btn-full { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
+/* ─── Auth link ──────────────────────────────────────────────────────── */
+.auth-link-row {
+  margin-top: 22px; text-align: center;
+  font-size: 13.5px; color: var(--gray-500);
+}
+.auth-link-row a {
+  color: var(--blue-300); font-weight: 600; cursor: pointer;
+  transition: color .15s;
+}
+.auth-link-row a:hover { color: var(--blue-200); }
+
+/* ─── Landing / Home ─────────────────────────────────────────────────── */
+.home-section {
+  background: linear-gradient(135deg, var(--blue-900), #0d1f42 60%, #111827);
+  min-height: calc(100vh - 64px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px 16px; text-align: center; position: relative; overflow: hidden;
+}
+.home-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(37,99,235,.2), transparent 70%);
+}
+.home-section::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.home-inner { position: relative; z-index: 1; max-width: 680px; }
+.home-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(6,182,212,.12); border: 1px solid rgba(6,182,212,.25);
+  color: var(--accent); padding: 5px 14px; border-radius: 99px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.home-inner h1 {
+  font-family: var(--font-head); font-size: clamp(32px, 6vw, 56px);
+  font-weight: 800; color: white; letter-spacing: -1.5px; line-height: 1.1;
+  margin-bottom: 18px;
+}
+.home-inner h1 span {
+  background: linear-gradient(90deg, var(--blue-400), var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.home-inner p {
+  font-size: 17px; color: var(--gray-400); margin-bottom: 36px; line-height: 1.7;
+}
+.home-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.home-stats {
+  display: flex; gap: 32px; justify-content: center; margin-top: 56px; flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-number {
+  font-family: var(--font-head); font-size: 30px; font-weight: 800;
+  color: white; letter-spacing: -1px;
+}
+.stat-label { font-size: 12px; color: var(--gray-500); letter-spacing: .5px; text-transform: uppercase; margin-top: 2px; }
+
+/* ─── Noticeboard ────────────────────────────────────────────────────── */
+.board-section {
+  background: var(--gray-50);
+  min-height: calc(100vh - 64px);
+  padding: 36px 24px;
+}
+.board-header {
+  max-width: 1200px; margin: 0 auto 28px;
+}
+.board-header-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.board-header h2 {
+  font-family: var(--font-head); font-size: 26px; font-weight: 700;
+  color: var(--gray-800); letter-spacing: -.5px;
+}
+.board-header p { font-size: 14px; color: var(--gray-500); margin-top: 3px; }
+.user-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: white; border: 1px solid var(--gray-200);
+  border-radius: 99px; padding: 6px 14px 6px 8px;
+  font-size: 13px; font-weight: 500; color: var(--gray-700);
+  box-shadow: var(--shadow-sm);
+}
+.user-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-500), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: white;
+}
+.search-bar {
+  display: flex; gap: 10px; align-items: center;
+}
+.search-input-wrap { position: relative; flex: 1; max-width: 380px; }
+.search-icon {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  color: var(--gray-400); font-size: 16px; pointer-events: none;
+}
+.search-input {
+  width: 100%; padding: 10px 14px 10px 38px;
+  border: 1.5px solid var(--gray-200); border-radius: 10px;
+  font-size: 14px; color: var(--gray-700); background: white;
+  transition: var(--transition);
+}
+.search-input:focus { border-color: var(--blue-400); }
+
+/* ─── Notice Cards ───────────────────────────────────────────────────── */
+.notices-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+.notice-card {
+  background: white; border: 1px solid var(--gray-200);
+  border-radius: var(--radius); padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.notice-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue-500), var(--accent));
+}
+.notice-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.notice-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.company-logo {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-100), var(--blue-50));
+  border: 1px solid var(--blue-200);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 16px; font-weight: 800;
+  color: var(--blue-600); flex-shrink: 0;
+}
+.notice-company { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--gray-800); margin-bottom: 2px; }
+.notice-role { font-size: 13px; color: var(--gray-500); }
+.deadline-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 6px;
+  white-space: nowrap;
+}
+.deadline-badge.urgent { background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; }
+.deadline-badge.normal { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+.notice-meta {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+}
+.meta-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; color: var(--gray-600);
+  background: var(--gray-100); border-radius: 6px; padding: 4px 9px;
+}
+.notice-desc {
+  font-size: 13.5px; color: var(--gray-600); line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.notice-footer { display: flex; justify-content: space-between; align-items: center; }
+.notice-date { font-size: 11.5px; color: var(--gray-400); }
+.apply-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-400));
+  color: white; font-size: 13px; font-weight: 600;
+  padding: 8px 16px; border-radius: 8px;
+  transition: var(--transition); box-shadow: 0 2px 10px rgba(37,99,235,.3);
+}
+.apply-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(37,99,235,.45); }
+.empty-state {
+  text-align: center; padding: 80px 20px; color: var(--gray-400);
+  grid-column: 1/-1;
+}
+.empty-icon { font-size: 48px; margin-bottom: 14px; }
+.empty-state h3 { font-size: 17px; color: var(--gray-600); margin-bottom: 6px; }
+.empty-state p { font-size: 14px; }
+
+/* ─── Pending Banner ─────────────────────────────────────────────────── */
+.pending-banner {
+  max-width: 1200px; margin: 0 auto 20px;
+  background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.25);
+  border-radius: 10px; padding: 12px 18px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13.5px; color: #92400e;
+}
+.pending-banner svg { flex-shrink: 0; color: var(--accent2); }
+
+/* ─── Admin Panel ────────────────────────────────────────────────────── */
+.admin-layout {
+  display: flex; min-height: calc(100vh - 64px);
+  background: var(--gray-50);
+}
+.admin-sidebar {
+  width: 240px; flex-shrink: 0;
+  background: var(--blue-900);
+  padding: 24px 14px;
+  display: flex; flex-direction: column; gap: 6px;
+  border-right: 1px solid rgba(255,255,255,.06);
+}
+.sidebar-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--gray-600); padding: 0 10px; margin-bottom: 4px; margin-top: 12px;
+}
+.sidebar-label:first-child { margin-top: 0; }
+.sidebar-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 9px;
+  font-size: 13.5px; font-weight: 500; color: var(--gray-400);
+  background: transparent; transition: var(--transition); text-align: left; width: 100%;
+}
+.sidebar-btn:hover { background: rgba(255,255,255,.07); color: white; }
+.sidebar-btn.active { background: rgba(37,99,235,.25); color: var(--blue-300); }
+.sidebar-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.admin-main { flex: 1; padding: 28px; overflow-y: auto; }
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+.admin-panel-header { margin-bottom: 22px; }
+.admin-panel-header h3 {
+  font-family: var(--font-head); font-size: 21px; font-weight: 700;
+  color: var(--gray-800); letter-spacing: -.3px;
+}
+.admin-panel-header p { font-size: 13.5px; color: var(--gray-500); margin-top: 2px; }
+
+/* ─── Student Table ─────────────────────────────────────────────────── */
+.student-card {
+  background: white; border: 1px solid var(--gray-200);
+  border-radius: var(--radius); margin-bottom: 12px;
+  overflow: hidden; box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.student-card:hover { box-shadow: var(--shadow); }
+.student-card-body {
+  display: grid; grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 12px; align-items: center; padding: 16px 20px;
+}
+.student-info-label { font-size: 11px; color: var(--gray-400); font-weight: 600; letter-spacing: .3px; text-transform: uppercase; margin-bottom: 2px; }
+.student-info-val { font-size: 14px; color: var(--gray-800); font-weight: 500; }
+.status-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+}
+.status-chip.pending { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.status-chip.approved { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+/* ─── Admin Notice Form ──────────────────────────────────────────────── */
+.admin-form {
+  background: white; border: 1px solid var(--gray-200);
+  border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm);
+  max-width: 680px;
+}
+.admin-form .form-label { color: var(--gray-600); }
+.admin-form .form-input {
+  background: var(--gray-50); border-color: var(--gray-200);
+  color: var(--gray-800);
+}
+.admin-form .form-input::placeholder { color: var(--gray-400); }
+.admin-form .form-input:focus { border-color: var(--blue-400); background: white; }
+.admin-form textarea.form-input { resize: vertical; min-height: 90px; }
+
+/* ─── Admin Notice List ──────────────────────────────────────────────── */
+.admin-notice-card {
+  background: white; border: 1px solid var(--gray-200);
+  border-radius: var(--radius); padding: 20px 22px;
+  margin-bottom: 12px; box-shadow: var(--shadow-sm);
+  display: flex; align-items: flex-start; gap: 16px;
+  transition: var(--transition);
+}
+.admin-notice-card:hover { box-shadow: var(--shadow); }
+.admin-notice-logo {
+  width: 42px; height: 42px; flex-shrink: 0;
+  border-radius: 9px; background: linear-gradient(135deg, var(--blue-100), var(--blue-50));
+  border: 1px solid var(--blue-200);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 15px; font-weight: 800; color: var(--blue-600);
+}
+.admin-notice-info { flex: 1; min-width: 0; }
+.admin-notice-company { font-weight: 700; color: var(--gray-800); margin-bottom: 2px; }
+.admin-notice-role { font-size: 13px; color: var(--gray-500); }
+.admin-notice-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.admin-notice-actions { display: flex; gap: 6px; flex-shrink: 0; margin-top: 2px; }
+
+/* ─── Modal / Edit ───────────────────────────────────────────────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,.55); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: white; border-radius: 18px; padding: 32px;
+  width: 100%; max-width: 520px; max-height: 90vh;
+  overflow-y: auto; box-shadow: 0 32px 80px rgba(0,0,0,.3);
+  animation: modal-in .22s ease;
+}
+@keyframes modal-in { from { opacity: 0; transform: scale(.95) translateY(10px); } to { opacity: 1; transform: none; } }
+.modal-box h3 { font-family: var(--font-head); font-size: 19px; font-weight: 700; margin-bottom: 20px; color: var(--gray-800); }
+.modal-actions { display: flex; gap: 10px; margin-top: 22px; }
+
+/* ─── Toast ──────────────────────────────────────────────────────────── */
+.toast-container {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  display: flex; flex-direction: column; gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--gray-900); color: white;
+  padding: 13px 18px; border-radius: 12px;
+  font-size: 13.5px; font-weight: 500; max-width: 360px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.35);
+  animation: toast-in .28s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: auto;
+}
+.toast.success { background: #052e16; border: 1px solid #166534; }
+.toast.error   { background: #450a0a; border: 1px solid #991b1b; }
+.toast.warning { background: #431407; border: 1px solid #92400e; }
+.toast-icon { font-size: 18px; flex-shrink: 0; }
+@keyframes toast-in { from { opacity: 0; transform: translateX(24px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(24px) scale(.95); } }
+
+/* ─── Spinner ────────────────────────────────────────────────────────── */
+.spinner-overlay {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(10,22,40,.7); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.spinner-overlay.open { display: flex; }
+.spinner {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 3.5px solid rgba(255,255,255,.1);
+  border-top-color: var(--blue-400);
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Step Indicator ─────────────────────────────────────────────────── */
+.step-indicator {
+  display: flex; align-items: center; gap: 0; margin-bottom: 24px;
+}
+.step-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,.15);
+  color: var(--gray-500); background: transparent;
+  transition: var(--transition);
+}
+.step-dot.done { background: var(--blue-500); border-color: var(--blue-500); color: white; }
+.step-dot.current { border-color: var(--blue-400); color: var(--blue-300); }
+.step-line {
+  flex: 1; height: 2px; background: rgba(255,255,255,.1);
+  transition: var(--transition);
+}
+.step-line.done { background: var(--blue-500); }
+
+/* ─── Admin Login ────────────────────────────────────────────────────── */
+.admin-login-hero {
+  background: linear-gradient(135deg, var(--blue-900), #0d1f42 60%, #0f2044);
+  min-height: calc(100vh - 64px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 16px; position: relative; overflow: hidden;
+}
+.admin-login-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(6,182,212,.1), transparent 70%);
+}
+.admin-login-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .admin-sidebar { width: 200px; }
+  .student-card-body { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .navbar-right .nav-btn { display: none; }
+  .navbar-hamburger { display: flex; }
+  .auth-card { padding: 28px 22px; }
+  .board-section { padding: 24px 14px; }
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 10px 12px; gap: 4px; align-items: center; border-right: none; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .admin-sidebar .sidebar-label { display: none; }
+  .admin-sidebar .sidebar-btn { white-space: nowrap; flex-shrink: 0; }
+  .admin-main { padding: 18px; }
+  .notices-grid { grid-template-columns: 1fr; }
+  .form-input-row { grid-template-columns: 1fr; }
+  .student-card-body { grid-template-columns: 1fr; gap: 8px; }
+  .admin-notice-card { flex-direction: column; }
+  .toast-container { bottom: 16px; right: 16px; left: 16px; }
+  .toast { max-width: 100%; }
+}
+
+/* ─── Misc ───────────────────────────────────────────────────────────── */
+.divider { border: none; border-top: 1px solid rgba(255,255,255,.08); margin: 20px 0; }
+.admin-divider { border: none; border-top: 1px solid var(--gray-200); margin: 20px 0; }
+.count-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--blue-500); color: white; font-size: 11px; font-weight: 700;
+  margin-left: auto;
+}
+.loading-dots { display: flex; gap: 5px; align-items: center; }
+.loading-dots span {
+  width: 6px; height: 6px; background: var(--gray-400); border-radius: 50%;
+  animation: dot-bounce .9s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: .15s; }
+.loading-dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes dot-bounce { 0%,80%,100% { transform: scale(.7); opacity: .5; } 40% { transform: scale(1); opacity: 1; } }
+</style>
+</head>
+<body>
+
+<!-- ─── Toast Container ─────────────────────────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ─── Spinner ────────────────────────────────────────────────── -->
+<div class="spinner-overlay" id="spinnerOverlay"><div class="spinner"></div></div>
+
+<!-- ─── Navbar ─────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <div class="navbar-logo">CRC</div>
+    <div class="navbar-title">Placement <span>Portal</span></div>
+  </div>
+  <div class="navbar-right" id="navRight">
+    <button class="nav-btn" onclick="showSection('home')">Home</button>
+    <button class="nav-btn" onclick="showSection('register')">Register</button>
+    <button class="nav-btn" onclick="showSection('login')">Student Login</button>
+    <button class="nav-btn" onclick="showSection('adminLogin')">Admin</button>
+  </div>
+  <button class="navbar-hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-mobile-menu" id="mobileMenu">
+  <button class="nav-mobile-btn" onclick="showSection('home');closeMobileMenu()">🏠 Home</button>
+  <button class="nav-mobile-btn" onclick="showSection('register');closeMobileMenu()">📝 Register</button>
+  <button class="nav-mobile-btn" onclick="showSection('login');closeMobileMenu()">🔑 Student Login</button>
+  <button class="nav-mobile-btn" onclick="showSection('adminLogin');closeMobileMenu()">🛡️ Admin</button>
+</div>
+
+<!-- ─── Edit Notice Modal ───────────────────────────────────────── -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <h3>✏️ Edit Notice</h3>
+    <input type="hidden" id="editNoticeId" />
+    <div class="form-group">
+      <label class="form-label">Company Name</label>
+      <input class="form-input" id="editCompany" placeholder="e.g. Google" style="background:var(--gray-50);border-color:var(--gray-200);color:var(--gray-800);" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Role</label>
+      <input class="form-input" id="editRole" placeholder="e.g. Software Engineer" style="background:var(--gray-50);border-color:var(--gray-200);color:var(--gray-800);" />
+    </div>
+    <div class="form-input-row">
+      <div class="form-group">
+        <label class="form-label">Package (LPA)</label>
+        <input class="form-input" id="editPackage" placeholder="e.g. 12 LPA" style="background:var(--gray-50);border-color:var(--gray-200);color:var(--gray-800);" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Location</label>
+        <input class="form-input" id="editLocation" placeholder="e.g. Bangalore" style="background:var(--gray-50);border-color:var(--gray-200);color:var(--gray-800);" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Deadline</label>
+      <input class="form-input" type="date" id="editDeadline" style="background:var(--gray-50);border-color:var(--gray-200);color:var(--gray-800);" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Google Form Link</label>
+      <input class="form-input" id="editFormLink" placeholder="https://forms.google.com/..." style="background:var(--gray-50);border-color:var(--gray-200);color:var(--gray-800);" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-input" id="editDescription" rows="3" style="background:var(--gray-50);border-color:var(--gray-200);color:var(--gray-800);resize:vertical;"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="submitEditNotice()">Save Changes</button>
+      <button class="btn btn-secondary" style="background:var(--gray-100);color:var(--gray-700);border-color:var(--gray-200);" onclick="closeEditModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION: HOME                                                 -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="section-home" class="section active">
+  <div class="home-section">
+    <div class="home-inner">
+      <div class="home-chip">🎓 Batch 2027 — Placement Season</div>
+      <h1>Your Career Starts<br/><span>Right Here</span></h1>
+      <p>Register once. Get notified of every placement drive.<br/>Apply to top companies directly from the portal.</p>
+      <div class="home-cta">
+        <button class="btn btn-primary" style="font-size:15px;padding:13px 28px;" onclick="showSection('register')">📝 Register Now</button>
+        <button class="btn btn-secondary" style="font-size:15px;padding:13px 28px;" onclick="showSection('login')">🔑 Student Login</button>
+      </div>
+      <div class="home-stats">
+        <div class="stat-item"><div class="stat-number" id="statDrives">—</div><div class="stat-label">Active Drives</div></div>
+        <div class="stat-item"><div class="stat-number" id="statStudents">—</div><div class="stat-label">Registered Students</div></div>
+        <div class="stat-item"><div class="stat-number">2027</div><div class="stat-label">Batch Year</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION: REGISTER                                             -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="section-register" class="section">
+  <div class="auth-hero">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-badge">✦ New Student</div>
+        <h2>Create Account</h2>
+        <p class="subtitle">Enter your enrollment number to get started.</p>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+          <div class="step-dot current" id="regStep1Dot">1</div>
+          <div class="step-line" id="regLine1"></div>
+          <div class="step-dot" id="regStep2Dot">2</div>
+          <div class="step-line" id="regLine2"></div>
+          <div class="step-dot" id="regStep3Dot">3</div>
+        </div>
+
+        <!-- Step 1: Enrollment Lookup -->
+        <div id="regStep1">
+          <div class="form-group">
+            <label class="form-label">Enrollment Number</label>
+            <input class="form-input" id="regEnrollment" placeholder="e.g. 2027001" maxlength="20" />
+            <div class="form-error" id="regEnrollError" style="display:none;"></div>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="lookupEnrollment()">Verify Enrollment →</button>
+        </div>
+
+        <!-- Step 2: Auto-filled Info -->
+        <div id="regStep2" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">Enrollment Number</label>
+            <input class="form-input" id="regEnrollDisplay" readonly />
+          </div>
+          <div class="form-input-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-input" id="regName" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Course</label>
+              <input class="form-input" id="regCourse" readonly />
+            </div>
+          </div>
+          <hr class="divider" />
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" id="regEmail" type="email" placeholder="you@college.edu" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mobile Number</label>
+            <input class="form-input" id="regMobile" type="tel" placeholder="10-digit number" maxlength="10" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" id="regPassword" type="password" placeholder="Choose a strong password" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input class="form-input" id="regConfirmPassword" type="password" placeholder="Repeat password" />
+            <div class="form-error" id="regFormError" style="display:none;"></div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-secondary" onclick="resetRegStep1()" style="flex-shrink:0;">← Back</button>
+            <button class="btn btn-primary btn-full" onclick="submitRegistration()">Submit Registration</button>
+          </div>
+        </div>
+
+        <div class="auth-link-row">
+          Already registered? <a onclick="showSection('login')">Login here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION: STUDENT LOGIN                                        -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="section-login" class="section">
+  <div class="auth-hero">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-badge">🔑 Student Portal</div>
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to view placement drives and apply.</p>
+        <div class="form-group">
+          <label class="form-label">Enrollment Number</label>
+          <input class="form-input" id="loginEnrollment" placeholder="Your enrollment number" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="loginPassword" type="password" placeholder="Your password" />
+          <div class="form-error" id="loginError" style="display:none;"></div>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="submitLogin()">Login →</button>
+        <div class="auth-link-row">
+          New student? <a onclick="showSection('register')">Register here</a>
+          &nbsp;|&nbsp; <a onclick="showSection('adminLogin')">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION: NOTICEBOARD                                          -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="section-board" class="section">
+  <div class="board-section">
+    <!-- Pending Banner (hidden by default) -->
+    <div class="pending-banner" id="pendingBanner" style="display:none;">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      ⏳ Your account is <strong>&nbsp;awaiting CRC approval.&nbsp;</strong> You can browse notices but may not be able to apply until approved.
+    </div>
+
+    <div class="board-header">
+      <div class="board-header-top">
+        <div>
+          <h2>📋 Placement Noticeboard</h2>
+          <p>Stay updated with the latest placement drives and opportunities</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="user-badge">
+            <div class="user-avatar" id="userAvatarText">U</div>
+            <span id="userNameDisplay">Student</span>
+          </div>
+          <button class="btn btn-red btn-sm" onclick="logout()">Logout</button>
+        </div>
+      </div>
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="searchInput" placeholder="Search by company, role, location..." oninput="filterNotices()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="notices-grid" id="noticesGrid">
+      <div class="empty-state">
+        <div class="loading-dots" style="justify-content:center;margin-bottom:14px;"><span></span><span></span><span></span></div>
+        <h3>Loading placement drives…</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION: ADMIN LOGIN                                          -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="section-adminLogin" class="section">
+  <div class="admin-login-hero">
+    <div class="auth-container" style="position:relative;z-index:1;">
+      <div class="auth-card">
+        <div class="auth-badge" style="background:rgba(6,182,212,.15);border-color:rgba(6,182,212,.3);color:var(--accent);">🛡️ Admin Access</div>
+        <h2>CRC Admin Panel</h2>
+        <p class="subtitle">Restricted access — authorized personnel only.</p>
+        <div class="form-group">
+          <label class="form-label">Admin Username</label>
+          <input class="form-input" id="adminUsername" placeholder="crc@college" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="adminPassword" type="password" placeholder="Admin password" />
+          <div class="form-error" id="adminLoginError" style="display:none;"></div>
+        </div>
+        <button class="btn btn-accent btn-full" onclick="submitAdminLogin()">Login as Admin →</button>
+        <div class="auth-link-row">
+          <a onclick="showSection('login')">← Back to Student Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION: ADMIN PANEL                                          -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section id="section-admin" class="section">
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+      <div class="sidebar-label">Dashboard</div>
+      <button class="sidebar-btn active" id="sidebarPending" onclick="switchAdminPanel('pending')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Pending Students
+        <span class="count-chip" id="pendingCount">0</span>
+      </button>
+      <div class="sidebar-label">Notices</div>
+      <button class="sidebar-btn" id="sidebarPost" onclick="switchAdminPanel('post')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Post Notice
+      </button>
+      <button class="sidebar-btn" id="sidebarNotices" onclick="switchAdminPanel('notices')">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+        All Notices
+        <span class="count-chip" id="noticesCount" style="background:var(--accent);">0</span>
+      </button>
+      <div class="sidebar-label" style="margin-top:auto;padding-top:8px;"></div>
+      <button class="sidebar-btn" onclick="logout()" style="color:#fca5a5;">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+
+    <!-- Main -->
+    <div class="admin-main">
+
+      <!-- Panel: Pending Students -->
+      <div class="admin-panel active" id="panel-pending">
+        <div class="admin-panel-header">
+          <h3>👥 Pending Student Approvals</h3>
+          <p>Review and approve student registrations to grant portal access.</p>
+        </div>
+        <div id="pendingStudentsList">
+          <div style="text-align:center;padding:48px;color:var(--gray-400);">
+            <div class="loading-dots" style="justify-content:center;margin-bottom:12px;"><span></span><span></span><span></span></div>
+            Loading pending students…
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Post Notice -->
+      <div class="admin-panel" id="panel-post">
+        <div class="admin-panel-header">
+          <h3>📣 Post New Placement Drive</h3>
+          <p>Add a new company placement notice visible to all approved students.</p>
+        </div>
+        <div class="admin-form">
+          <div class="form-group">
+            <label class="form-label">Company Name *</label>
+            <input class="form-input" id="postCompany" placeholder="e.g. Google, Infosys, TCS" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Role / Position *</label>
+            <input class="form-input" id="postRole" placeholder="e.g. Software Engineer, Data Analyst" />
+          </div>
+          <div class="form-input-row">
+            <div class="form-group">
+              <label class="form-label">Package (LPA)</label>
+              <input class="form-input" id="postPackage" placeholder="e.g. 12 LPA" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location</label>
+              <input class="form-input" id="postLocation" placeholder="e.g. Bangalore" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Application Deadline *</label>
+            <input class="form-input" id="postDeadline" type="date" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Google Form / Apply Link</label>
+            <input class="form-input" id="postFormLink" placeholder="https://forms.google.com/..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-input" id="postDescription" rows="4" placeholder="Eligibility criteria, job details, selection process…"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="postNotice()" style="margin-top:4px;">📤 Post Drive</button>
+        </div>
+      </div>
+
+      <!-- Panel: All Notices -->
+      <div class="admin-panel" id="panel-notices">
+        <div class="admin-panel-header">
+          <h3>📋 All Posted Notices</h3>
+          <p>Manage placement drives — edit or delete existing notices.</p>
+        </div>
+        <div id="adminNoticesList">
+          <div style="text-align:center;padding:48px;color:var(--gray-400);">
+            <div class="loading-dots" style="justify-content:center;margin-bottom:12px;"><span></span><span></span><span></span></div>
+            Loading notices…
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end admin-main -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  JAVASCRIPT                                                    -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<script>
+/* ─────────────────────────────────────────────────────────────────
+   ⚙️  CONFIGURATION — Replace APPS_SCRIPT_URL with your deployed
+       Google Apps Script Web App URL after deployment.
+   ───────────────────────────────────────────────────────────────── */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxhKXik3H3yN6Q_WDE8dAUU6NCZrUZQnCC8nb7mXL2OovnfZJX7Ji1TNgXdQPLSXF9f/exec';
+
+/* ─── Hardcoded Admin Credentials ───────────────────────────────── */
+const ADMIN_USERNAME = 'crc@college';
+const ADMIN_PASSWORD = 'crc@123';
+
+/* ─── State ─────────────────────────────────────────────────────── */
+let allNotices = [];
+let currentUser = null;
+
+/* ─────────────────────────────────────────────────────────────────
+   SECTION NAVIGATION
+   ───────────────────────────────────────────────────────────────── */
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  updateNavButtons(name);
+  closeMobileMenu();
+  window.scrollTo(0,0);
+
+  if (name === 'home') loadHomeStats();
+  if (name === 'board') loadNotices();
+  if (name === 'admin') { loadPendingStudents(); loadAdminNotices(); }
+}
+
+function updateNavButtons(active) {
+  const loggedIn = !!currentUser;
+  const isAdmin  = currentUser?.role === 'admin';
+  const navRight = document.getElementById('navRight');
+  navRight.innerHTML = '';
+
+  if (loggedIn && !isAdmin) {
+    navRight.innerHTML = `
+      <button class="nav-btn ${active==='board'?'active':''}" onclick="showSection('board')">📋 Noticeboard</button>
+      <button class="nav-btn-logout" onclick="logout()">Logout</button>`;
+  } else if (isAdmin) {
+    navRight.innerHTML = `
+      <button class="nav-btn ${active==='admin'?'active':''}" onclick="showSection('admin')">Admin Panel</button>
+      <button class="nav-btn-logout" onclick="logout()">Logout</button>`;
+  } else {
+    navRight.innerHTML = `
+      <button class="nav-btn ${active==='home'?'active':''}" onclick="showSection('home')">Home</button>
+      <button class="nav-btn ${active==='register'?'active':''}" onclick="showSection('register')">Register</button>
+      <button class="nav-btn ${active==='login'?'active':''}" onclick="showSection('login')">Student Login</button>
+      <button class="nav-btn ${active==='adminLogin'?'active':''}" onclick="showSection('adminLogin')">Admin</button>`;
+  }
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   API HELPER
+   ───────────────────────────────────────────────────────────────── */
+async function apiGet(params) {
+  const url = new URL(APPS_SCRIPT_URL);
+  Object.entries(params).forEach(([k,v]) => url.searchParams.set(k, v));
+  const res = await fetch(url.toString());
+  return res.json();
+}
+
+async function apiPost(body) {
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify(body),
+    headers: { 'Content-Type': 'text/plain' } // GAS CORS workaround
+  });
+  return res.json();
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   TOAST SYSTEM
+   ───────────────────────────────────────────────────────────────── */
+function showToast(msg, type='success', duration=3500) {
+  const icons = { success:'✅', error:'❌', warning:'⚠️' };
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span class="toast-icon">${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  document.getElementById('toastContainer').prepend(t);
+  setTimeout(() => {
+    t.style.animation = 'toast-out .28s ease forwards';
+    setTimeout(() => t.remove(), 300);
+  }, duration);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SPINNER
+   ───────────────────────────────────────────────────────────────── */
+function showSpinner() { document.getElementById('spinnerOverlay').classList.add('open'); }
+function hideSpinner() { document.getElementById('spinnerOverlay').classList.remove('open'); }
+
+/* ─────────────────────────────────────────────────────────────────
+   SESSION
+   ───────────────────────────────────────────────────────────────── */
+function saveSession(user) {
+  currentUser = user;
+  localStorage.setItem('crc_user', JSON.stringify(user));
+}
+function loadSession() {
+  const raw = localStorage.getItem('crc_user');
+  if (raw) { try { currentUser = JSON.parse(raw); } catch(e){} }
+}
+function clearSession() {
+  currentUser = null;
+  localStorage.removeItem('crc_user');
+}
+function logout() {
+  clearSession();
+  showToast('Logged out successfully.', 'success');
+  showSection('home');
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   HOME STATS
+   ───────────────────────────────────────────────────────────────── */
+async function loadHomeStats() {
+  try {
+    const data = await apiGet({ action: 'getStats' });
+    if (data.success) {
+      animateNumber('statDrives',   data.drives   || 0);
+      animateNumber('statStudents', data.students || 0);
+    }
+  } catch(e) {
+    document.getElementById('statDrives').textContent = '—';
+    document.getElementById('statStudents').textContent = '—';
+  }
+}
+function animateNumber(id, target) {
+  const el = document.getElementById(id);
+  let cur = 0; const step = Math.ceil(target/20);
+  const iv = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = cur;
+    if (cur >= target) clearInterval(iv);
+  }, 40);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   REGISTRATION
+   ───────────────────────────────────────────────────────────────── */
+async function lookupEnrollment() {
+  const enrollment = document.getElementById('regEnrollment').value.trim();
+  const errEl = document.getElementById('regEnrollError');
+  errEl.style.display = 'none';
+
+  if (!enrollment) { errEl.textContent = 'Please enter your enrollment number.'; errEl.style.display='block'; return; }
+
+  showSpinner();
+  try {
+    const data = await apiGet({ action: 'lookupStudent', enrollment });
+    if (data.found) {
+      document.getElementById('regEnrollDisplay').value = enrollment;
+      document.getElementById('regName').value   = data.name;
+      document.getElementById('regCourse').value = data.course;
+      // advance step
+      document.getElementById('regStep1').style.display = 'none';
+      document.getElementById('regStep2').style.display = 'block';
+      setStepDot('regStep1Dot','done'); setStepLine('regLine1','done'); setStepDot('regStep2Dot','current');
+    } else {
+      errEl.textContent = data.message || 'Enrollment number not found. Please contact CRC.';
+      errEl.style.display = 'block';
+    }
+  } catch(e) {
+    errEl.textContent = 'Server error. Check your connection and try again.';
+    errEl.style.display = 'block';
+  }
+  hideSpinner();
+}
+
+function setStepDot(id, state) {
+  const el = document.getElementById(id);
+  el.className = 'step-dot';
+  if (state) el.classList.add(state);
+  if (state === 'done') el.textContent = '✓';
+}
+function setStepLine(id, state) {
+  const el = document.getElementById(id);
+  el.className = 'step-line';
+  if (state) el.classList.add(state);
+}
+
+function resetRegStep1() {
+  document.getElementById('regStep1').style.display = 'block';
+  document.getElementById('regStep2').style.display = 'none';
+  setStepDot('regStep1Dot','current'); setStepLine('regLine1',''); setStepDot('regStep2Dot','');
+  document.getElementById('regStep1Dot').textContent = '1';
+  document.getElementById('regStep2Dot').textContent = '2';
+}
+
+async function submitRegistration() {
+  const errEl = document.getElementById('regFormError');
+  errEl.style.display = 'none';
+
+  const email    = document.getElementById('regEmail').value.trim();
+  const mobile   = document.getElementById('regMobile').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const confirm  = document.getElementById('regConfirmPassword').value;
+  const enrollment = document.getElementById('regEnrollDisplay').value;
+  const name     = document.getElementById('regName').value;
+  const course   = document.getElementById('regCourse').value;
+
+  if (!email || !mobile || !password || !confirm) { errEl.textContent='Please fill all fields.'; errEl.style.display='block'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))  { errEl.textContent='Please enter a valid email.'; errEl.style.display='block'; return; }
+  if (!/^\d{10}$/.test(mobile))                    { errEl.textContent='Mobile must be 10 digits.'; errEl.style.display='block'; return; }
+  if (password.length < 6)                          { errEl.textContent='Password must be at least 6 characters.'; errEl.style.display='block'; return; }
+  if (password !== confirm)                         { errEl.textContent='Passwords do not match.'; errEl.style.display='block'; return; }
+
+  showSpinner();
+  try {
+    const data = await apiPost({ action:'registerStudent', enrollment, name, course, email, mobile, password });
+    if (data.success) {
+      showToast('Registration submitted! Awaiting CRC approval.', 'success', 5000);
+      setTimeout(() => showSection('login'), 1000);
+    } else {
+      errEl.textContent = data.message || 'Registration failed. Try again.';
+      errEl.style.display = 'block';
+    }
+  } catch(e) {
+    errEl.textContent = 'Server error. Please try again.';
+    errEl.style.display = 'block';
+  }
+  hideSpinner();
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STUDENT LOGIN
+   ───────────────────────────────────────────────────────────────── */
+async function submitLogin() {
+  const enrollment = document.getElementById('loginEnrollment').value.trim();
+  const password   = document.getElementById('loginPassword').value;
+  const errEl      = document.getElementById('loginError');
+  errEl.style.display = 'none';
+
+  if (!enrollment || !password) { errEl.textContent='Please fill all fields.'; errEl.style.display='block'; return; }
+
+  showSpinner();
+  try {
+    const data = await apiGet({ action:'loginStudent', enrollment, password });
+    if (data.success) {
+      saveSession({ role:'student', enrollment, name:data.name, course:data.course, status:data.status });
+      // Update noticeboard UI
+      const initials = (data.name||'U').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      document.getElementById('userAvatarText').textContent = initials;
+      document.getElementById('userNameDisplay').textContent = data.name || enrollment;
+      // Show pending banner if pending
+      document.getElementById('pendingBanner').style.display = data.status==='Pending' ? 'flex' : 'none';
+      showToast(`Welcome, ${data.name || enrollment}! 👋`, 'success');
+      showSection('board');
+    } else {
+      errEl.textContent = data.message || 'Login failed. Please try again.';
+      errEl.style.display = 'block';
+    }
+  } catch(e) {
+    errEl.textContent = 'Server error. Please try again.';
+    errEl.style.display = 'block';
+  }
+  hideSpinner();
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ADMIN LOGIN (hardcoded)
+   ───────────────────────────────────────────────────────────────── */
+function submitAdminLogin() {
+  const user = document.getElementById('adminUsername').value.trim();
+  const pass = document.getElementById('adminPassword').value;
+  const errEl = document.getElementById('adminLoginError');
+  errEl.style.display = 'none';
+
+  if (user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+    saveSession({ role:'admin', name:'CRC Admin' });
+    showToast('Admin logged in successfully.', 'success');
+    showSection('admin');
+    loadPendingStudents();
+    loadAdminNotices();
+  } else {
+    errEl.textContent = 'Invalid admin credentials.';
+    errEl.style.display = 'block';
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   NOTICEBOARD — LOAD & FILTER
+   ───────────────────────────────────────────────────────────────── */
+async function loadNotices() {
+  document.getElementById('noticesGrid').innerHTML = `
+    <div class="empty-state">
+      <div class="loading-dots" style="justify-content:center;margin-bottom:14px;"><span></span><span></span><span></span></div>
+      <h3>Loading placement drives…</h3>
+    </div>`;
+  try {
+    const data = await apiGet({ action:'getNotices' });
+    if (data.success) {
+      allNotices = data.notices || [];
+      renderNotices(allNotices);
+    } else {
+      renderNoticesError();
+    }
+  } catch(e) {
+    renderNoticesError();
+  }
+}
+
+function renderNoticesError() {
+  document.getElementById('noticesGrid').innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon">⚠️</div>
+      <h3>Could not load notices</h3>
+      <p>Check your internet connection or contact CRC.</p>
+    </div>`;
+}
+
+function filterNotices() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = allNotices.filter(n =>
+    (n.company||'').toLowerCase().includes(q) ||
+    (n.role||'').toLowerCase().includes(q) ||
+    (n.location||'').toLowerCase().includes(q) ||
+    (n.description||'').toLowerCase().includes(q)
+  );
+  renderNotices(filtered);
+}
+
+function renderNotices(notices) {
+  const grid = document.getElementById('noticesGrid');
+  if (!notices.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><h3>No drives found</h3><p>Try a different search term.</p></div>`;
+    return;
+  }
+  grid.innerHTML = notices.map(n => noticeCardHTML(n)).join('');
+}
+
+function noticeCardHTML(n) {
+  const deadlineDate = n.deadline ? new Date(n.deadline) : null;
+  const now = new Date();
+  const isUrgent = deadlineDate && (deadlineDate - now) < 3 * 24*60*60*1000 && deadlineDate >= now;
+  const isPast   = deadlineDate && deadlineDate < now;
+  const dLabel   = deadlineDate ? deadlineDate.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : 'Open';
+  const badgeCls = isPast ? 'urgent' : isUrgent ? 'urgent' : 'normal';
+  const badgeIcon= isPast ? '🔴' : isUrgent ? '🔥' : '🟢';
+  const initials = (n.company||'?').slice(0,2).toUpperCase();
+  const postedDate = n.postedAt ? new Date(n.postedAt).toLocaleDateString('en-IN',{day:'2-digit',month:'short'}) : '';
+
+  return `
+  <div class="notice-card">
+    <div class="notice-card-top">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="company-logo">${initials}</div>
+        <div>
+          <div class="notice-company">${esc(n.company)}</div>
+          <div class="notice-role">${esc(n.role)}</div>
+        </div>
+      </div>
+      <div class="deadline-badge ${badgeCls}">${badgeIcon} ${esc(dLabel)}</div>
+    </div>
+    <div class="notice-meta">
+      ${n.package  ? `<span class="meta-tag">💰 ${esc(n.package)}</span>` : ''}
+      ${n.location ? `<span class="meta-tag">📍 ${esc(n.location)}</span>` : ''}
+    </div>
+    ${n.description ? `<div class="notice-desc">${esc(n.description)}</div>` : ''}
+    <div class="notice-footer">
+      <span class="notice-date">Posted ${postedDate}</span>
+      ${n.formLink
+        ? `<a href="${esc(n.formLink)}" target="_blank" class="apply-btn">Apply Now ↗</a>`
+        : `<span class="apply-btn" style="opacity:.5;cursor:default;">No Link</span>`}
+    </div>
+  </div>`;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ADMIN — PENDING STUDENTS
+   ───────────────────────────────────────────────────────────────── */
+async function loadPendingStudents() {
+  const container = document.getElementById('pendingStudentsList');
+  container.innerHTML = `<div style="text-align:center;padding:48px;color:var(--gray-400);"><div class="loading-dots" style="justify-content:center;margin-bottom:12px;"><span></span><span></span><span></span></div>Loading…</div>`;
+  try {
+    const data = await apiGet({ action:'getPendingStudents' });
+    const list = (data.students||[]).filter(s => (s.status||'').toLowerCase() === 'pending');
+    document.getElementById('pendingCount').textContent = list.length;
+
+    if (!list.length) {
+      container.innerHTML = `<div class="empty-state" style="padding:60px 20px;"><div class="empty-icon">🎉</div><h3>All caught up!</h3><p>No pending registrations at this time.</p></div>`;
+      return;
+    }
+    container.innerHTML = list.map(s => studentCardHTML(s)).join('');
+  } catch(e) {
+    container.innerHTML = `<div style="color:var(--red);padding:24px;">Error loading students. Check API URL.</div>`;
+  }
+}
+
+function studentCardHTML(s) {
+  return `
+  <div class="student-card" id="scard-${esc(s.enrollment)}">
+    <div class="student-card-body">
+      <div>
+        <div class="student-info-label">Enrollment</div>
+        <div class="student-info-val">${esc(s.enrollment)}</div>
+      </div>
+      <div>
+        <div class="student-info-label">Name / Course</div>
+        <div class="student-info-val">${esc(s.name)}</div>
+        <div style="font-size:12px;color:var(--gray-500);">${esc(s.course)}</div>
+      </div>
+      <div>
+        <div class="student-info-label">Contact</div>
+        <div class="student-info-val" style="font-size:13px;">${esc(s.email)}</div>
+        <div style="font-size:12px;color:var(--gray-500);">${esc(s.mobile)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <span class="status-chip pending">⏳ Pending</span>
+        <button class="btn btn-green btn-sm" onclick="approveStudent('${esc(s.enrollment)}')">✅ Approve</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function approveStudent(enrollment) {
+  showSpinner();
+  try {
+    const data = await apiPost({ action:'approveStudent', enrollment });
+    if (data.success) {
+      showToast(`${enrollment} approved successfully.`, 'success');
+      const card = document.getElementById('scard-' + enrollment);
+      if (card) card.style.animation = 'toast-out .3s ease forwards';
+      setTimeout(() => { if(card) card.remove(); }, 350);
+      const cnt = document.getElementById('pendingCount');
+      cnt.textContent = Math.max(0, (parseInt(cnt.textContent)||1)-1);
+    } else {
+      showToast(data.message || 'Failed to approve student.', 'error');
+    }
+  } catch(e) {
+    showToast('Server error.', 'error');
+  }
+  hideSpinner();
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ADMIN — POST NOTICE
+   ───────────────────────────────────────────────────────────────── */
+async function postNotice() {
+  const company  = document.getElementById('postCompany').value.trim();
+  const role     = document.getElementById('postRole').value.trim();
+  const pkg      = document.getElementById('postPackage').value.trim();
+  const location = document.getElementById('postLocation').value.trim();
+  const deadline = document.getElementById('postDeadline').value;
+  const formLink = document.getElementById('postFormLink').value.trim();
+  const desc     = document.getElementById('postDescription').value.trim();
+
+  if (!company || !role || !deadline) { showToast('Company, Role and Deadline are required.', 'error'); return; }
+
+  showSpinner();
+  try {
+    const data = await apiPost({ action:'postNotice', company, role, package:pkg, location, deadline, formLink, description:desc });
+    if (data.success) {
+      showToast('Placement drive posted successfully! 🎉', 'success');
+      ['postCompany','postRole','postPackage','postLocation','postDeadline','postFormLink','postDescription']
+        .forEach(id => document.getElementById(id).value = '');
+      loadAdminNotices();
+    } else {
+      showToast(data.message || 'Failed to post notice.', 'error');
+    }
+  } catch(e) {
+    showToast('Server error.', 'error');
+  }
+  hideSpinner();
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ADMIN — ALL NOTICES
+   ───────────────────────────────────────────────────────────────── */
+async function loadAdminNotices() {
+  const container = document.getElementById('adminNoticesList');
+  container.innerHTML = `<div style="text-align:center;padding:48px;color:var(--gray-400);"><div class="loading-dots" style="justify-content:center;margin-bottom:12px;"><span></span><span></span><span></span></div>Loading…</div>`;
+  try {
+    const data = await apiGet({ action:'getNotices' });
+    const notices = data.notices || [];
+    document.getElementById('noticesCount').textContent = notices.length;
+    if (!notices.length) {
+      container.innerHTML = `<div class="empty-state" style="padding:60px 20px;"><div class="empty-icon">📋</div><h3>No notices yet</h3><p>Post your first placement drive.</p></div>`;
+      return;
+    }
+    container.innerHTML = notices.map(n => adminNoticeCardHTML(n)).join('');
+  } catch(e) {
+    container.innerHTML = `<div style="color:var(--red);padding:24px;">Error loading notices.</div>`;
+  }
+}
+
+function adminNoticeCardHTML(n) {
+  const initials = (n.company||'?').slice(0,2).toUpperCase();
+  const postedDate = n.postedAt ? new Date(n.postedAt).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+  return `
+  <div class="admin-notice-card" id="acard-${esc(n.id)}">
+    <div class="admin-notice-logo">${initials}</div>
+    <div class="admin-notice-info">
+      <div class="admin-notice-company">${esc(n.company)}</div>
+      <div class="admin-notice-role">${esc(n.role)}</div>
+      <div class="admin-notice-meta">
+        ${n.package  ? `<span class="meta-tag">💰 ${esc(n.package)}</span>` : ''}
+        ${n.location ? `<span class="meta-tag">📍 ${esc(n.location)}</span>` : ''}
+        ${n.deadline ? `<span class="meta-tag">📅 ${esc(n.deadline)}</span>` : ''}
+        <span class="meta-tag" style="color:var(--gray-400);">Posted ${postedDate}</span>
+      </div>
+    </div>
+    <div class="admin-notice-actions">
+      <button class="btn btn-sm btn-secondary" style="background:var(--gray-100);color:var(--gray-700);border-color:var(--gray-200);" onclick="openEditModal(${JSON.stringify(n).replace(/"/g,'&quot;')})">✏️ Edit</button>
+      <button class="btn btn-sm btn-red" onclick="deleteNotice('${esc(n.id)}')">🗑️ Delete</button>
+    </div>
+  </div>`;
+}
+
+async function deleteNotice(id) {
+  if (!confirm('Delete this placement notice? This cannot be undone.')) return;
+  showSpinner();
+  try {
+    const data = await apiPost({ action:'deleteNotice', id });
+    if (data.success) {
+      showToast('Notice deleted.', 'success');
+      const el = document.getElementById('acard-' + id);
+      if (el) el.style.animation = 'toast-out .3s ease forwards';
+      setTimeout(() => { if(el) el.remove(); }, 350);
+      const cnt = document.getElementById('noticesCount');
+      cnt.textContent = Math.max(0, (parseInt(cnt.textContent)||1)-1);
+    } else {
+      showToast(data.message || 'Delete failed.', 'error');
+    }
+  } catch(e) {
+    showToast('Server error.', 'error');
+  }
+  hideSpinner();
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   EDIT NOTICE MODAL
+   ───────────────────────────────────────────────────────────────── */
+function openEditModal(notice) {
+  document.getElementById('editNoticeId').value   = notice.id        || '';
+  document.getElementById('editCompany').value    = notice.company   || '';
+  document.getElementById('editRole').value       = notice.role      || '';
+  document.getElementById('editPackage').value    = notice.package   || '';
+  document.getElementById('editLocation').value   = notice.location  || '';
+  document.getElementById('editDeadline').value   = notice.deadline  || '';
+  document.getElementById('editFormLink').value   = notice.formLink  || '';
+  document.getElementById('editDescription').value= notice.description|| '';
+  document.getElementById('editModal').classList.add('open');
+}
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('open');
+}
+document.getElementById('editModal').addEventListener('click', function(e) {
+  if (e.target === this) closeEditModal();
+});
+
+async function submitEditNotice() {
+  const id          = document.getElementById('editNoticeId').value;
+  const company     = document.getElementById('editCompany').value.trim();
+  const role        = document.getElementById('editRole').value.trim();
+  const pkg         = document.getElementById('editPackage').value.trim();
+  const location    = document.getElementById('editLocation').value.trim();
+  const deadline    = document.getElementById('editDeadline').value;
+  const formLink    = document.getElementById('editFormLink').value.trim();
+  const description = document.getElementById('editDescription').value.trim();
+
+  if (!company || !role) { showToast('Company and Role are required.', 'error'); return; }
+
+  showSpinner();
+  try {
+    const data = await apiPost({ action:'editNotice', id, company, role, package:pkg, location, deadline, formLink, description });
+    if (data.success) {
+      showToast('Notice updated successfully.', 'success');
+      closeEditModal();
+      loadAdminNotices();
+    } else {
+      showToast(data.message || 'Update failed.', 'error');
+    }
+  } catch(e) {
+    showToast('Server error.', 'error');
+  }
+  hideSpinner();
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ADMIN PANEL SWITCHING
+   ───────────────────────────────────────────────────────────────── */
+function switchAdminPanel(name) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sidebar' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+  if (name === 'pending') loadPendingStudents();
+  if (name === 'notices') loadAdminNotices();
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   UTILITY
+   ───────────────────────────────────────────────────────────────── */
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   INIT — Restore session on page load
+   ───────────────────────────────────────────────────────────────── */
+(function init() {
+  loadSession();
+  if (currentUser) {
+    if (currentUser.role === 'admin') {
+      showSection('admin');
+    } else {
+      const initials = (currentUser.name||'U').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      document.getElementById('userAvatarText').textContent = initials;
+      document.getElementById('userNameDisplay').textContent = currentUser.name || currentUser.enrollment;
+      document.getElementById('pendingBanner').style.display = currentUser.status==='Pending' ? 'flex' : 'none';
+      showSection('board');
+    }
+  } else {
+    showSection('home');
+    loadHomeStats();
+  }
+})();
+</script>
+</body>
+</html>
